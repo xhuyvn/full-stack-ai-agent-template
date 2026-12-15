@@ -90,7 +90,6 @@ my_project/
 
 ## Related Projects
 
-Building advanced AI agents? Check out [pydantic-deep](https://github.com/vstorm-co/pydantic-deepagents) - a deep agent framework with planning, filesystem, and subagent capabilities.
 
 ## Next Steps
 
