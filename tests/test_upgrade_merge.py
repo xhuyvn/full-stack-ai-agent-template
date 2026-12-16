@@ -133,7 +133,7 @@ class TestMaterializeEnvironment:
             if p.is_file():
                 rel = p.relative_to(ours)
                 (client / rel).parent.mkdir(parents=True, exist_ok=True)
-                (client / rel).write_text(p.read_text(), encoding="utf-8")
+                (client / rel).write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
         _init_client_repo(client)
         return client
 
@@ -152,8 +152,8 @@ class TestMaterializeEnvironment:
         result = merge_trees(base, client, theirs)
         materialize(result, client, branch="template-upgrade/vTAPE")
 
-        assert (client / "new_feature.txt").read_text() == "shiny\n"
-        assert "TWO-NEW" in (client / "upd.txt").read_text()
+        assert (client / "new_feature.txt").read_text(encoding="utf-8") == "shiny\n"
+        assert "TWO-NEW" in (client / "upd.txt").read_text(encoding="utf-8")
 
     def test_broken_ignored_symlink_is_reported_as_a_collision(
         self, tmp_path: Path, three_trees: tuple[Path, Path, Path]
@@ -180,7 +180,7 @@ class TestMaterializeSymlinks:
             if p.is_file():
                 rel = p.relative_to(ours)
                 (client / rel).parent.mkdir(parents=True, exist_ok=True)
-                (client / rel).write_text(p.read_text(), encoding="utf-8")
+                (client / rel).write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
         _init_client_repo(client)
         return client
 
@@ -200,7 +200,7 @@ class TestMaterializeSymlinks:
         materialize(result, client, branch="template-upgrade/vLINK")
 
         assert not (client / "new_feature.txt").is_symlink()
-        assert (client / "new_feature.txt").read_text() == "shiny\n"
+        assert (client / "new_feature.txt").read_text(encoding="utf-8") == "shiny\n"
         staged = subprocess.run(
             ["git", "-C", str(client), "diff", "--cached", "--name-only"],
             capture_output=True,
@@ -234,7 +234,7 @@ class TestMaterialize:
             if p.is_file():
                 rel = p.relative_to(ours)
                 (client / rel).parent.mkdir(parents=True, exist_ok=True)
-                (client / rel).write_text(p.read_text(), encoding="utf-8")
+                (client / rel).write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
         (client / ".env").write_text("SECRET=xyz\n", encoding="utf-8")
         _init_client_repo(client)
 
@@ -252,13 +252,13 @@ class TestMaterialize:
         )
         assert orig == "main"
 
-        assert "TWO-NEW" in (client / "upd.txt").read_text()
-        assert "BETA-EDIT" in (client / "cust.txt").read_text()
+        assert "TWO-NEW" in (client / "upd.txt").read_text(encoding="utf-8")
+        assert "BETA-EDIT" in (client / "cust.txt").read_text(encoding="utf-8")
         assert (client / "new_feature.txt").exists()
         assert (client / "client_only.txt").exists()
         assert not (client / "gone.txt").exists()
 
-        conflict_text = (client / "conflict.txt").read_text()
+        conflict_text = (client / "conflict.txt").read_text(encoding="utf-8")
         assert "<<<<<<<" in conflict_text and ">>>>>>>" in conflict_text
 
         status = subprocess.run(
@@ -269,7 +269,7 @@ class TestMaterialize:
         ).stdout
         assert any(line.startswith("UU") and "conflict.txt" in line for line in status.splitlines())
 
-        assert (client / ".env").read_text() == "SECRET=xyz\n"
+        assert (client / ".env").read_text(encoding="utf-8") == "SECRET=xyz\n"
 
         assert undo_command("template-upgrade/vY", orig) == (
             "git checkout -f main && git branch -D template-upgrade/vY"
@@ -287,7 +287,7 @@ class TestMaterialize:
             if p.is_file():
                 rel = p.relative_to(ours)
                 (client / rel).parent.mkdir(parents=True, exist_ok=True)
-                (client / rel).write_text(p.read_text(), encoding="utf-8")
+                (client / rel).write_text(p.read_text(encoding="utf-8"), encoding="utf-8")
         _init_client_repo(client)
 
         inner = tmp_path / "inner"
@@ -355,7 +355,7 @@ class TestMaterialize:
         assert not (client / "legacy" / "deep").exists()
         assert not (client / "legacy").exists()
         assert not (client / "partly" / "old.py").exists()
-        assert (client / "partly" / "mine.txt").read_text() == "mine\n"
+        assert (client / "partly" / "mine.txt").read_text(encoding="utf-8") == "mine\n"
 
     def test_global_export_ignore_does_not_drop_files(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
@@ -429,7 +429,7 @@ class TestMaterialize:
             materialize(result, client, branch="template-upgrade/vY", force=False)
 
         assert materialize(result, client, branch="template-upgrade/vY", force=True) == "main"
-        assert (client / "f.txt").read_text() == "b\n"
+        assert (client / "f.txt").read_text(encoding="utf-8") == "b\n"
 
     def test_stages_a_merged_file_the_client_gitignores(
         self, tmp_path: Path, three_trees: tuple[Path, Path, Path]
@@ -478,7 +478,7 @@ class TestMaterialize:
         result = merge_trees(base, client, theirs)
         materialize(result, client, branch="template-upgrade/vY")
 
-        merged = (client / "backend" / ".env.example").read_text()
+        merged = (client / "backend" / ".env.example").read_text(encoding="utf-8")
         assert "NEW_TEMPLATE_VAR=x" in merged, "template's new setting was not delivered"
         assert "MY_OWN_VAR=1" in merged, "client's own var was dropped"
 
@@ -501,7 +501,7 @@ class TestMaterialize:
         with pytest.raises(RuntimeError, match="would be overwritten"):
             materialize(result, client, branch="template-upgrade/vY")
 
-        assert (client / "new_feature.txt").read_text() == "PRECIOUS LOCAL CONTENT\n"
+        assert (client / "new_feature.txt").read_text(encoding="utf-8") == "PRECIOUS LOCAL CONTENT\n"
 
     def test_rolls_back_on_materialize_failure(
         self, tmp_path: Path, three_trees: tuple[Path, Path, Path], monkeypatch: pytest.MonkeyPatch
@@ -545,9 +545,9 @@ class TestApplyRenames:
 
         apply_renames(tree, [("old_dir/", "new_dir/"), ("single.py", "renamed.py")])
 
-        assert (tree / "new_dir" / "a.py").read_text() == "A"
+        assert (tree / "new_dir" / "a.py").read_text(encoding="utf-8") == "A"
         assert not (tree / "old_dir").exists()
-        assert (tree / "renamed.py").read_text() == "S"
+        assert (tree / "renamed.py").read_text(encoding="utf-8") == "S"
         assert not (tree / "single.py").exists()
 
     def test_does_not_overwrite_a_file_the_client_already_has_there(
@@ -563,8 +563,8 @@ class TestApplyRenames:
 
         apply_renames(tree, [("old.py", "new.py")])
 
-        assert (tree / "new.py").read_text() == "CLIENT"
-        assert (tree / "old.py").read_text() == "TEMPLATE"
+        assert (tree / "new.py").read_text(encoding="utf-8") == "CLIENT"
+        assert (tree / "old.py").read_text(encoding="utf-8") == "TEMPLATE"
         assert "Skipping recorded rename" in capsys.readouterr().out
 
     def test_does_not_overwrite_inside_a_renamed_dir(
@@ -578,8 +578,8 @@ class TestApplyRenames:
 
         apply_renames(tree, [("old_dir/", "new_dir/")])
 
-        assert (tree / "new_dir" / "a.py").read_text() == "CLIENT"
+        assert (tree / "new_dir" / "a.py").read_text(encoding="utf-8") == "CLIENT"
         # The skipped file must survive too — rmtree'ing the source would delete it and
         # turn the preserved copy back into a silent loss.
-        assert (tree / "old_dir" / "a.py").read_text() == "TEMPLATE"
+        assert (tree / "old_dir" / "a.py").read_text(encoding="utf-8") == "TEMPLATE"
         assert "Skipping recorded rename" in capsys.readouterr().out

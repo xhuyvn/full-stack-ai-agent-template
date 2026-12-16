@@ -97,7 +97,7 @@ def test_normalize_tree_makes_formatting_symmetric(tmp_path: Path) -> None:
     normalize_tree(formatted, generated_at=None, format_code=True)
     normalize_tree(raw, generated_at=None, format_code=True)
 
-    assert (formatted / "backend" / "m.py").read_text() == (raw / "backend" / "m.py").read_text()
+    assert (formatted / "backend" / "m.py").read_text(encoding="utf-8") == (raw / "backend" / "m.py").read_text(encoding="utf-8")
 
 
 def test_iter_text_files_does_not_descend_into_skipped_dirs(
@@ -139,7 +139,7 @@ def test_format_frontend_runs_prettier_and_cleans_up(tmp_path: Path) -> None:
     nm = _fake_node_modules(tmp_path, "#!/bin/sh\nprintf 'a = 1\\n' > app.ts\n")
 
     assert format_frontend(tree, node_modules=nm) is True
-    assert (frontend / "app.ts").read_text() == "a = 1\n"
+    assert (frontend / "app.ts").read_text(encoding="utf-8") == "a = 1\n"
     assert not (frontend / "node_modules").exists()
 
 
@@ -162,7 +162,7 @@ def test_format_frontend_pins_shared_config_and_ignore(tmp_path: Path) -> None:
 
     assert format_frontend(tree, node_modules=nm, config=config, ignore_path=ignore) is True
 
-    args = (frontend / "args.txt").read_text().split()
+    args = (frontend / "args.txt").read_text(encoding="utf-8").split()
     assert args == ["--write", "--config", str(config), "--ignore-path", str(ignore), "."]
 
 
@@ -182,7 +182,7 @@ def test_format_frontend_omits_missing_config(tmp_path: Path) -> None:
         )
         is True
     )
-    assert (frontend / "args.txt").read_text().split() == ["--write", "."]
+    assert (frontend / "args.txt").read_text(encoding="utf-8").split() == ["--write", "."]
 
 
 def test_format_frontend_warns_when_prettier_fails(
@@ -208,7 +208,7 @@ def test_format_frontend_skips_without_node_modules(tmp_path: Path) -> None:
     (tree / "frontend" / "app.ts").write_text("a=1\n", encoding="utf-8")
 
     assert format_frontend(tree, node_modules=None) is False
-    assert (tree / "frontend" / "app.ts").read_text() == "a=1\n"
+    assert (tree / "frontend" / "app.ts").read_text(encoding="utf-8") == "a=1\n"
 
 
 def test_format_frontend_skips_without_frontend_dir(tmp_path: Path) -> None:
@@ -245,7 +245,7 @@ def test_format_frontend_uses_an_install_already_in_the_tree(tmp_path: Path) -> 
     )
 
     assert format_frontend(tree, node_modules=None) is True
-    assert (frontend / "app.ts").read_text() == "a = 1\n"
+    assert (frontend / "app.ts").read_text(encoding="utf-8") == "a = 1\n"
     assert (frontend / "node_modules" / ".bin" / "prettier").exists()
 
 

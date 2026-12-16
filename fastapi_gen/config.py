@@ -356,11 +356,11 @@ class ProjectConfig(BaseModel):
 
     # Frontend
     frontend: FrontendType = FrontendType.NONE
-    frontend_port: int = 3000
+    frontend_port: int = 3800
     brand_color: BrandColorType = BrandColorType.BLUE
 
     # Backend
-    backend_port: int = 8000
+    backend_port: int = 8300
 
     # Teams & Billing
     enable_teams: bool = False

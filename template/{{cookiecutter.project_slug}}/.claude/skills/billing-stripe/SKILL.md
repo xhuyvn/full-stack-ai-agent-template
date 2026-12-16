@@ -34,7 +34,7 @@ Data model: `plan` / `price` mirror Stripe products; `subscription` is one-per-o
 
 ## Local testing
 
-Use the Stripe CLI to forward webhooks: `stripe listen --forward-to localhost:8000/api/v1/billing/webhook`. Use Stripe test keys/mode. The webhook endpoint is unauthenticated but signature-verified.
+Use the Stripe CLI to forward webhooks: `stripe listen --forward-to localhost:{{ cookiecutter.backend_port }}/api/v1/billing/webhook`. Use Stripe test keys/mode. The webhook endpoint is unauthenticated but signature-verified.
 
 ## Rules
 

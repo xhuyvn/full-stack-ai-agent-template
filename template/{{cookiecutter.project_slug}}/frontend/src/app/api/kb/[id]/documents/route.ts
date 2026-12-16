@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { BackendApiError, backendFetch } from "@/lib/server-api";
 
-const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:8000";
+const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:{{ cookiecutter.backend_port }}";
 
 interface RouteParams {
   params: Promise<{ id: string }>;

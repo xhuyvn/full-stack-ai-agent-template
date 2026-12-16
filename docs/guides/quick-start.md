@@ -38,10 +38,10 @@ bun dev
 
 | Service | URL |
 |---------|-----|
-| **API** | http://localhost:8000 |
-| **API Docs** | http://localhost:8000/docs |
-| **Admin Panel** | http://localhost:8000/admin |
-| **Frontend** | http://localhost:3000 |
+| **API** | http://localhost:8300 |
+| **API Docs** | http://localhost:8300/docs |
+| **Admin Panel** | http://localhost:8300/admin |
+| **Frontend** | http://localhost:3800 |
 
 ## Day-to-day
 

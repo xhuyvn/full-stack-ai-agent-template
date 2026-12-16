@@ -75,7 +75,7 @@ These are used to sign JWTs and authenticate service-to-service calls. Rotate at
 
 - [ ] Go to https://console.cloud.google.com/ → APIs & Services → Credentials → Create OAuth client ID.
 - [ ] Application type: **Web application**.
-- [ ] Authorized redirect URIs: `{{ cookiecutter.frontend_port and "http://localhost:" + cookiecutter.frontend_port|string or "http://localhost:3000" }}/auth/callback`. Add prod URL when deploying.
+- [ ] Authorized redirect URIs: `{{ cookiecutter.frontend_port and "http://localhost:" + cookiecutter.frontend_port|string or "http://localhost:3800" }}/auth/callback`. Add prod URL when deploying.
 - [ ] Copy **Client ID** + **Client secret** → set `GOOGLE_OAUTH_CLIENT_ID` + `GOOGLE_OAUTH_CLIENT_SECRET` in `.env`.
 {%- endif %}
 

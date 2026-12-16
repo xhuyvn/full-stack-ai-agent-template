@@ -40,7 +40,7 @@ class TestFindTemplateDir:
         # Create a fake installed template directory structure
         installed_template = tmp_path / "template"
         installed_template.mkdir(parents=True)
-        (installed_template / "cookiecutter.json").write_text("{}")
+        (installed_template / "cookiecutter.json").write_text("{}", encoding="utf-8")
 
         # Mock __file__ to point to a location where:
         # - dev path (parent.parent / "template") doesn't exist
@@ -213,12 +213,12 @@ class TestGenerateProject:
         # Create target directory with a file
         target_dir = temp_output_dir / "test_project"
         target_dir.mkdir()
-        (target_dir / "existing_file.txt").write_text("content")
+        (target_dir / "existing_file.txt").write_text("content", encoding="utf-8")
 
         with pytest.raises(ValueError, match="already exists and is not empty"):
             generate_project(minimal_config, temp_output_dir)
 
-        assert (target_dir / "existing_file.txt").read_text() == "content"
+        assert (target_dir / "existing_file.txt").read_text(encoding="utf-8") == "content"
 
     @patch("fastapi_gen.generator.cookiecutter")
     @patch("fastapi_gen.generator.shutil.rmtree")

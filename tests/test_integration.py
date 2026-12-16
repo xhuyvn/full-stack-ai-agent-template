@@ -119,7 +119,7 @@ class TestProdComposeReplicas:
             enable_redis=True,
         )
         project = generate_project(config, tmp_path)
-        compose = yaml.safe_load((project / "docker-compose.prod.yml").read_text())
+        compose = yaml.safe_load((project / "docker-compose.prod.yml").read_text(encoding="utf-8"))
 
         replicated = {
             name: service
@@ -226,26 +226,26 @@ class TestProjectContents:
     def test_pyproject_contains_project_name(self, project_with_all_options: Path) -> None:
         """Test pyproject.toml contains project name."""
         pyproject = project_with_all_options / "backend" / "pyproject.toml"
-        content = pyproject.read_text()
+        content = pyproject.read_text(encoding="utf-8")
         assert 'name = "content_test"' in content or 'name = "content-test"' in content
 
     def test_config_contains_project_name(self, project_with_all_options: Path) -> None:
         """Test config.py contains project name."""
         config_file = project_with_all_options / "backend" / "app" / "core" / "config.py"
-        content = config_file.read_text()
+        content = config_file.read_text(encoding="utf-8")
         assert "content_test" in content
 
     def test_env_example_exists(self, project_with_all_options: Path) -> None:
         """Test .env.example file exists in backend directory."""
         env_example = project_with_all_options / "backend" / ".env.example"
         assert env_example.is_file()
-        content = env_example.read_text()
+        content = env_example.read_text(encoding="utf-8")
         assert "POSTGRES" in content  # PostgreSQL config should be present
 
     def test_main_py_has_fastapi_app(self, project_with_all_options: Path) -> None:
         """Test main.py has FastAPI app."""
         main_file = project_with_all_options / "backend" / "app" / "main.py"
-        content = main_file.read_text()
+        content = main_file.read_text(encoding="utf-8")
         assert "FastAPI" in content
         assert "app = " in content or "app=" in content
 
@@ -291,7 +291,7 @@ class TestGeneratedAppSmokeTest:
     def test_main_py_syntax_is_valid(self, minimal_project_for_import: Path) -> None:
         """Test that main.py has valid Python syntax."""
         main_file = minimal_project_for_import / "backend" / "app" / "main.py"
-        content = main_file.read_text()
+        content = main_file.read_text(encoding="utf-8")
 
         # Compile the Python code to check for syntax errors
         try:
@@ -370,7 +370,7 @@ class TestGeneratedAppSmokeTest:
         )
         project_path = generate_project(config, tmp_path)
         main_file = project_path / "backend" / "app" / "main.py"
-        content = main_file.read_text()
+        content = main_file.read_text(encoding="utf-8")
 
         # Compile the Python code to check for syntax errors
         try:

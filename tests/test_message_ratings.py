@@ -81,7 +81,7 @@ class TestRatingFeatureFilesGenerated:
             / "message_rating.py"
         )
         assert model_path.exists(), "message_rating.py model should be generated"
-        content = model_path.read_text()
+        content = model_path.read_text(encoding="utf-8")
         assert "class MessageRating" in content
         assert "rating: int" in content or "rating: Mapped[int]" in content
         assert "comment:" in content
@@ -94,7 +94,7 @@ class TestRatingFeatureFilesGenerated:
             project_with_ratings / "backend" / "app" / "repositories" / "message_rating.py"
         )
         assert repo_path.exists(), "message_rating.py repository should be generated"
-        content = repo_path.read_text()
+        content = repo_path.read_text(encoding="utf-8")
         assert "def get_rating_by_message_and_user" in content
         assert "def create_rating" in content
         assert "def update_rating" in content
@@ -110,7 +110,7 @@ class TestRatingFeatureFilesGenerated:
             project_with_ratings / "backend" / "app" / "services" / "message_rating.py"
         )
         assert service_path.exists(), "message_rating.py service should be generated"
-        content = service_path.read_text()
+        content = service_path.read_text(encoding="utf-8")
         assert "class MessageRatingService" in content
         assert "async def rate_message" in content or "def rate_message" in content
         assert "async def remove_rating" in content or "def remove_rating" in content
@@ -124,7 +124,7 @@ class TestRatingFeatureFilesGenerated:
             project_with_ratings / "backend" / "app" / "schemas" / "message_rating.py"
         )
         assert schema_path.exists(), "message_rating.py schemas should be generated"
-        content = schema_path.read_text()
+        content = schema_path.read_text(encoding="utf-8")
         assert "class RatingValue" in content or "RatingValue" in content
         assert "class MessageRatingCreate" in content
         assert "class MessageRatingRead" in content
@@ -145,7 +145,7 @@ class TestRatingFeatureFilesGenerated:
             / "admin_ratings.py"
         )
         assert route_path.exists(), "admin_ratings.py route should be generated"
-        content = route_path.read_text()
+        content = route_path.read_text(encoding="utf-8")
         assert 'router.get("",' in content or "router.get(" in content
         assert "def list_ratings_admin" in content or "async def list_ratings_admin" in content
         assert "def get_rating_summary" in content or "async def get_rating_summary" in content
@@ -168,7 +168,7 @@ class TestRatingFeatureFilesGenerated:
             / "v1"
             / "conversations.py"
         )
-        content = route_path.read_text()
+        content = route_path.read_text(encoding="utf-8")
         assert "/messages/{message_id}/rate" in content
         assert "def rate_message" in content or "async def rate_message" in content
         assert "def remove_rating" in content or "async def remove_rating" in content
@@ -176,7 +176,7 @@ class TestRatingFeatureFilesGenerated:
     def test_rating_dependency_injected(self, project_with_ratings: Path) -> None:
         """Test that MessageRatingSvc dependency is registered."""
         deps_path = project_with_ratings / "backend" / "app" / "api" / "deps.py"
-        content = deps_path.read_text()
+        content = deps_path.read_text(encoding="utf-8")
         assert "MessageRatingSvc" in content
         assert "def get_rating_service" in content or "async def get_rating_service" in content
 
@@ -185,14 +185,14 @@ class TestRatingFeatureFilesGenerated:
         init_path = (
             project_with_ratings / "backend" / "app" / "api" / "routes" / "v1" / "__init__.py"
         )
-        content = init_path.read_text()
+        content = init_path.read_text(encoding="utf-8")
         assert "admin_ratings" in content
         assert 'prefix="/admin/ratings"' in content
 
     def test_message_rating_model_registered(self, project_with_ratings: Path) -> None:
         """Test that MessageRating is exported from models.__init__."""
         init_path = project_with_ratings / "backend" / "app" / "db" / "models" / "__init__.py"
-        content = init_path.read_text()
+        content = init_path.read_text(encoding="utf-8")
         assert "MessageRating" in content
 
     def test_conversation_schema_has_rating_fields(
@@ -202,7 +202,7 @@ class TestRatingFeatureFilesGenerated:
         schema_path = (
             project_with_ratings / "backend" / "app" / "schemas" / "conversation.py"
         )
-        content = schema_path.read_text()
+        content = schema_path.read_text(encoding="utf-8")
         assert "user_rating" in content
         assert "rating_count" in content
 
@@ -219,7 +219,7 @@ class TestRatingFeatureFilesGenerated:
             / "rating-buttons.tsx"
         )
         assert component_path.exists(), "rating-buttons.tsx should be generated"
-        content = component_path.read_text()
+        content = component_path.read_text(encoding="utf-8")
         assert "ThumbsUp" in content
         assert "ThumbsDown" in content
         assert "Dialog" in content
@@ -239,7 +239,7 @@ class TestRatingFeatureFilesGenerated:
             / "page.tsx"
         )
         assert page_path.exists(), "admin/ratings/page.tsx should be generated"
-        content = page_path.read_text()
+        content = page_path.read_text(encoding="utf-8")
         assert "BarChart" in content or "recharts" in content
         assert "AdminRatingsPage" in content
         assert "conversation_id" in content
@@ -247,7 +247,7 @@ class TestRatingFeatureFilesGenerated:
     def test_frontend_types_include_rating(self, project_with_ratings: Path) -> None:
         """Test that frontend types include rating enums."""
         types_path = project_with_ratings / "frontend" / "src" / "types" / "chat.ts"
-        content = types_path.read_text()
+        content = types_path.read_text(encoding="utf-8")
         assert "RatingValue" in content
         assert "UserRating" in content
         assert "user_rating" in content
@@ -438,7 +438,7 @@ class TestRatingFeatureAllDatabases:
         )
         assert model_path.exists(), f"Model should exist for {database.value}"
 
-        content = model_path.read_text()
+        content = model_path.read_text(encoding="utf-8")
         assert "class MessageRating" in content
         assert "SQLModel" in content or "Base" in content
 
@@ -473,7 +473,7 @@ class TestRatingFeatureSecurity:
         schema_path = (
             project_with_ratings / "backend" / "app" / "schemas" / "message_rating.py"
         )
-        content = schema_path.read_text()
+        content = schema_path.read_text(encoding="utf-8")
         assert "_sanitize_comment" in content, "comment sanitizer should be present"
         assert ".strip()" in content, "whitespace trimming should be present"
         assert "\\x00" in content or "re.sub" in content, "control-char stripping should be present"
@@ -487,7 +487,7 @@ class TestRatingFeatureSecurity:
         service_path = (
             project_with_ratings / "backend" / "app" / "services" / "message_rating.py"
         )
-        content = service_path.read_text()
+        content = service_path.read_text(encoding="utf-8")
         assert "_validate_message_in_conversation" in content
         assert "conversation_id" in content
         assert "NotFoundError" in content  # Should raise for cross-conversation attempts
@@ -497,7 +497,7 @@ class TestRatingFeatureSecurity:
         service_path = (
             project_with_ratings / "backend" / "app" / "services" / "message_rating.py"
         )
-        content = service_path.read_text()
+        content = service_path.read_text(encoding="utf-8")
         assert "assistant" in content
         assert "ValidationError" in content or "role" in content
 
@@ -512,7 +512,7 @@ class TestRatingFeatureSecurity:
             / "v1"
             / "admin_ratings.py"
         )
-        content = admin_route_path.read_text()
+        content = admin_route_path.read_text(encoding="utf-8")
         assert "CurrentAdmin" in content
         assert "admin" in content.lower()
 
@@ -521,7 +521,7 @@ class TestRatingFeatureSecurity:
         model_path = (
             project_with_ratings / "backend" / "app" / "db" / "models" / "message_rating.py"
         )
-        content = model_path.read_text()
+        content = model_path.read_text(encoding="utf-8")
         assert "CASCADE" in content or "cascade" in content.lower()
 
     def test_unique_constraint_in_model(self, project_with_ratings: Path) -> None:
@@ -529,7 +529,7 @@ class TestRatingFeatureSecurity:
         model_path = (
             project_with_ratings / "backend" / "app" / "db" / "models" / "message_rating.py"
         )
-        content = model_path.read_text()
+        content = model_path.read_text(encoding="utf-8")
         assert "UniqueConstraint" in content or "unique=True" in content
 
     def test_conversation_ownership_validation(self, project_with_ratings: Path) -> None:
@@ -537,7 +537,7 @@ class TestRatingFeatureSecurity:
         service_path = (
             project_with_ratings / "backend" / "app" / "services" / "message_rating.py"
         )
-        content = service_path.read_text()
+        content = service_path.read_text(encoding="utf-8")
         assert "_validate_conversation_ownership" in content, (
             "Ownership check should exist to prevent IDOR"
         )
@@ -550,7 +550,7 @@ class TestRatingFeatureSecurity:
         repo_path = (
             project_with_ratings / "backend" / "app" / "repositories" / "conversation.py"
         )
-        content = repo_path.read_text()
+        content = repo_path.read_text(encoding="utf-8")
         assert "safe_search" in content, "Search input should be sanitized before LIKE query"
         assert "replace" in content, "LIKE wildcards should be escaped"
         assert 'escape="' in content or "escape='" in content, (
@@ -591,7 +591,7 @@ class TestRatingFeatureAccessibility:
             / "chat"
             / "rating-buttons.tsx"
         )
-        content = component_path.read_text()
+        content = component_path.read_text(encoding="utf-8")
         # Check for Dialog component which handles accessibility internally
         assert "Dialog" in content or "dialog" in content.lower()
         # Check for button titles which help accessibility
@@ -607,7 +607,7 @@ class TestRatingFeatureAccessibility:
             / "chat"
             / "rating-buttons.tsx"
         )
-        content = component_path.read_text()
+        content = component_path.read_text(encoding="utf-8")
         # Dialog component from shadcn/ui handles accessibility internally
         assert "DialogContent" in content or "Dialog" in content
 
@@ -621,7 +621,7 @@ class TestRatingFeatureAccessibility:
             / "chat"
             / "rating-buttons.tsx"
         )
-        content = component_path.read_text()
+        content = component_path.read_text(encoding="utf-8")
         # The shadcn/ui Dialog component handles keyboard navigation internally
         # We just need to verify Dialog is used
         assert "Dialog" in content
@@ -638,6 +638,6 @@ class TestRatingFeatureAccessibility:
             / "chat"
             / "rating-buttons.tsx"
         )
-        content = component_path.read_text()
+        content = component_path.read_text(encoding="utf-8")
         # autoFocus on textarea in dialog
         assert "autoFocus" in content

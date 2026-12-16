@@ -233,7 +233,7 @@ run:
 	uv run --directory backend {{ cookiecutter.project_slug }} server run --reload
 
 run-prod:
-	uv run --directory backend {{ cookiecutter.project_slug }} server run --host 0.0.0.0 --port 8000
+	uv run --directory backend {{ cookiecutter.project_slug }} server run --host 0.0.0.0 --port {{ cookiecutter.backend_port }}
 
 routes:
 	uv run --directory backend {{ cookiecutter.project_slug }} server routes

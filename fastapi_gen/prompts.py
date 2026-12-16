@@ -1236,7 +1236,7 @@ def prompt_ports(has_frontend: bool) -> dict[str, int]:
     backend_port_str = _check_cancelled(
         questionary.text(
             "Backend port:",
-            default="8000",
+            default="8300",
             validate=validate_port,
         ).ask()
     )
@@ -1247,7 +1247,7 @@ def prompt_ports(has_frontend: bool) -> dict[str, int]:
         frontend_port_str = _check_cancelled(
             questionary.text(
                 "Frontend port:",
-                default="3000",
+                default="3800",
                 validate=validate_port,
             ).ask()
         )
@@ -1928,7 +1928,7 @@ def run_interactive_prompts() -> ProjectConfig:
         frontend=frontend,
         brand_color=state.get("brand_color", BrandColorType.BLUE),
         backend_port=ports["backend_port"],
-        frontend_port=ports.get("frontend_port", 3000),
+        frontend_port=ports.get("frontend_port", 3800),
         # Teams & Billing
         **teams_billing,
         # Email

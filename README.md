@@ -106,10 +106,10 @@ cd frontend && bun install && bun dev
 
 | | URL | |
 |---|---|---|
-| Backend API | <http://localhost:8000> | |
-| Docs | <http://localhost:8000/docs> | OpenAPI / Swagger |
-| Admin | <http://localhost:8000/admin> | `admin@example.com` / `admin123` (after `make seed`) |
-| Frontend | <http://localhost:3000> | `make dev-frontend` (Docker) or `cd frontend && bun install && bun dev` (local) |
+| Backend API | <http://localhost:8300> | |
+| Docs | <http://localhost:8300/docs> | OpenAPI / Swagger |
+| Admin | <http://localhost:8300/admin> | `admin@example.com` / `admin123` (after `make seed`) |
+| Frontend | <http://localhost:3800> | `make dev-frontend` (Docker) or `cd frontend && bun install && bun dev` (local) |
 
 ### Day-to-day commands
 

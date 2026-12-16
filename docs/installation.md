@@ -47,7 +47,7 @@ make bootstrap
 cd frontend && bun install && bun dev
 ```
 
-That's it — backend at <http://localhost:8000>, API docs at `/docs`, frontend at <http://localhost:3000>, admin login `admin@example.com` / `admin123`.
+That's it — backend at <http://localhost:8300>, API docs at `/docs`, frontend at <http://localhost:3800>, admin login `admin@example.com` / `admin123`.
 
 `make bootstrap` (= `make dev` + `make seed`) builds the backend image, starts the Docker stack, waits for PostgreSQL, applies migrations, and seeds the admin user. It's idempotent — re-run it anytime.
 

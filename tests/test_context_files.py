@@ -49,7 +49,7 @@ class TestClaudeMdIsReduced:
     @pytest.fixture
     def content(self) -> str:
         assert CLAUDE_MD.exists(), f"CLAUDE.md not found at {CLAUDE_MD}"
-        return CLAUDE_MD.read_text()
+        return CLAUDE_MD.read_text(encoding="utf-8")
 
     def test_no_banned_sections(self, content: str) -> None:
         """No section already covered by .claude/rules/* may appear here."""

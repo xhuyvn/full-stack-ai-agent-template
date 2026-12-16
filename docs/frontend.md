@@ -224,7 +224,7 @@ Backend-for-Frontend routes handle token storage:
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 
-const API_URL = process.env.BACKEND_URL || 'http://localhost:8000';
+const API_URL = process.env.BACKEND_URL || 'http://localhost:8300';
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
@@ -375,7 +375,7 @@ import { useChatStore } from '@/stores/chat-store';
 import { useWebSocket } from './use-websocket';
 
 // Origin only — the hook appends the endpoint path (/api/v1/ws/agent).
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000';
+const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8300';
 
 export function useChat() {
   const [isStreaming, setIsStreaming] = useState(false);
@@ -814,12 +814,12 @@ bun test:e2e
 # .env.local
 
 # Backend API URL (for server-side)
-BACKEND_URL=http://localhost:8000
+BACKEND_URL=http://localhost:8300
 
 # Public WebSocket origin (for client-side). Inlined into the browser bundle at
 # build time, so it must be reachable from the browser and needs a rebuild to
 # change. The path (/api/v1/ws/agent) is appended by the chat hook.
-NEXT_PUBLIC_WS_URL=ws://localhost:8000
+NEXT_PUBLIC_WS_URL=ws://localhost:8300
 
 # Secure flag on the auth cookies (server-side). Unset follows NODE_ENV; a
 # Secure cookie is dropped by the browser over plain http://.

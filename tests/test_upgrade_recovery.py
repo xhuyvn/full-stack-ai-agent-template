@@ -50,7 +50,7 @@ def test_write_candidate_manifest_is_separate_file(tmp_path: Path) -> None:
     candidate = write_candidate_manifest(tmp_path, result)
     assert candidate.name == MANIFEST_FILENAME + ".candidate"
     assert not (tmp_path / MANIFEST_FILENAME).exists()
-    data = json.loads(candidate.read_text())
+    data = json.loads(candidate.read_text(encoding="utf-8"))
     assert "context" in data
 
 

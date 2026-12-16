@@ -358,14 +358,14 @@ def new(output: Path | None, no_input: bool, name: str | None, minimal: bool) ->
 @click.option(
     "--backend-port",
     type=int,
-    default=8000,
-    help="Backend server port (default: 8000)",
+    default=8300,
+    help="Backend server port (default: 8300)",
 )
 @click.option(
     "--frontend-port",
     type=int,
-    default=3000,
-    help="Frontend server port (default: 3000)",
+    default=3800,
+    help="Frontend server port (default: 3800)",
 )
 @click.option(
     "--timezone",
@@ -1482,8 +1482,8 @@ def templates() -> None:
     console.print("[bold]Other:[/]")
     console.print("  --python-version 3.11|3.12|3.13  Python version")
     console.print("  --no-env           Skip .env file generation")
-    console.print("  --backend-port N   Backend port (default: 8000)")
-    console.print("  --frontend-port N  Frontend port (default: 3000)")
+    console.print("  --backend-port N   Backend port (default: 8300)")
+    console.print("  --frontend-port N  Frontend port (default: 3800)")
 
 
 _PATH_OPTION = click.option(

@@ -126,7 +126,7 @@ class TestRAGFilesExist:
     def test_docker_compose_has_milvus(self, rag_project) -> None:
         """Test that docker-compose.yml has Milvus service."""
         docker_compose = rag_project / "docker-compose.yml"
-        content = docker_compose.read_text()
+        content = docker_compose.read_text(encoding="utf-8")
         # Use regex to match YAML service definition (with possible leading whitespace)
         assert re.search(r"^\s*milvus:", content, re.MULTILINE), (
             "docker-compose.yml should have milvus service"
@@ -197,14 +197,14 @@ class TestNonRAGProjectWithFrontendAndTeams:
             f"{path.relative_to(non_rag_project)} -> {module}"
             for path in (non_rag_project / "frontend" / "src").rglob("*.ts*")
             for module in removed_modules
-            if module in path.read_text()
+            if module in path.read_text(encoding="utf-8")
         ]
         assert not offenders, f"imports of removed RAG modules: {offenders}"
 
     def test_integrations_button_removed_from_orgs_page(self, non_rag_project: Path) -> None:
         """The button linking to the removed page must go too, or it 404s."""
         orgs_page = non_rag_project / "frontend/src/app/[locale]/(dashboard)/orgs/page.tsx"
-        assert "ORG_INTEGRATIONS" not in orgs_page.read_text()
+        assert "ORG_INTEGRATIONS" not in orgs_page.read_text(encoding="utf-8")
 
     def test_no_empty_generated_files(self, non_rag_project: Path) -> None:
         """A file gated off by a feature flag renders empty — it should be removed, not shipped."""
@@ -280,7 +280,7 @@ class TestRAGWithEmbeddingProviders:
 
         # Verify config has correct embedding settings
         rag_config = project / "backend" / "app" / "services" / "rag" / "config.py"
-        content = rag_config.read_text()
+        content = rag_config.read_text(encoding="utf-8")
         assert "text-embedding-3-small" in content or "embedding-3" in content
 
     def test_rag_with_voyage_embeddings(self, tmp_path) -> None:
@@ -298,7 +298,7 @@ class TestRAGWithEmbeddingProviders:
 
         # Verify config has Voyage settings
         rag_config = project / "backend" / "app" / "services" / "rag" / "config.py"
-        content = rag_config.read_text()
+        content = rag_config.read_text(encoding="utf-8")
         assert "voyage" in content.lower()
 
     def test_rag_with_sentence_transformers(self, tmp_path) -> None:
@@ -316,7 +316,7 @@ class TestRAGWithEmbeddingProviders:
 
         # Verify config has SentenceTransformers settings
         rag_config = project / "backend" / "app" / "services" / "rag" / "config.py"
-        content = rag_config.read_text()
+        content = rag_config.read_text(encoding="utf-8")
         assert "sentence" in content.lower() or "all-MiniLM" in content
 
 
@@ -336,13 +336,13 @@ class TestRAGWithRerankers:
         project = generate_project(config, tmp_path)
 
         rag_config = project / "backend" / "app" / "services" / "rag" / "config.py"
-        content = rag_config.read_text()
+        content = rag_config.read_text(encoding="utf-8")
         # Should not have reranker config
         assert "RerankerConfig" not in content
 
         # When reranker is disabled, main.py should NOT have reranker warmup
         main_file = project / "backend" / "app" / "main.py"
-        main_content = main_file.read_text()
+        main_content = main_file.read_text(encoding="utf-8")
         assert "rerank_service.warmup()" not in main_content
 
         # The reranker is optional, so RerankService might not be imported
@@ -362,34 +362,34 @@ class TestRAGWithRerankers:
         project = generate_project(config, tmp_path)
 
         rag_config = project / "backend" / "app" / "services" / "rag" / "config.py"
-        content = rag_config.read_text()
+        content = rag_config.read_text(encoding="utf-8")
         assert "cohere" in content.lower() or "reranker" in content.lower()
 
         # reranker.py should exist
         reranker_file = project / "backend" / "app" / "services" / "rag" / "reranker.py"
         assert reranker_file.exists(), "reranker.py should exist when reranker is enabled"
-        reranker_content = reranker_file.read_text()
+        reranker_content = reranker_file.read_text(encoding="utf-8")
         assert "CohereReranker" in reranker_content
 
         # retrieval.py should have reranking logic
         retrieval_file = project / "backend" / "app" / "services" / "rag" / "retrieval.py"
-        retrieval_content = retrieval_file.read_text()
+        retrieval_content = retrieval_file.read_text(encoding="utf-8")
         assert "use_reranker" in retrieval_content
         assert "rerank_service" in retrieval_content
 
         # deps.py should have reranker service
         deps_file = project / "backend" / "app" / "api" / "deps.py"
-        deps_content = deps_file.read_text()
+        deps_content = deps_file.read_text(encoding="utf-8")
         assert "RerankService" in deps_content
 
         # main.py should have reranker warmup
         main_file = project / "backend" / "app" / "main.py"
-        main_content = main_file.read_text()
+        main_content = main_file.read_text(encoding="utf-8")
         assert "rerank_service.warmup()" in main_content
 
         # rag.py API should have use_reranker parameter
         rag_api_file = project / "backend" / "app" / "api" / "routes" / "v1" / "rag.py"
-        rag_api_content = rag_api_file.read_text()
+        rag_api_content = rag_api_file.read_text(encoding="utf-8")
         assert "use_reranker" in rag_api_content
 
     def test_rag_with_cross_encoder_reranker(self, tmp_path) -> None:
@@ -406,24 +406,24 @@ class TestRAGWithRerankers:
         project = generate_project(config, tmp_path)
 
         rag_config = project / "backend" / "app" / "services" / "rag" / "config.py"
-        content = rag_config.read_text()
+        content = rag_config.read_text(encoding="utf-8")
         assert "cross" in content.lower() or "reranker" in content.lower()
 
         # reranker.py should exist
         reranker_file = project / "backend" / "app" / "services" / "rag" / "reranker.py"
         assert reranker_file.exists(), "reranker.py should exist when reranker is enabled"
-        reranker_content = reranker_file.read_text()
+        reranker_content = reranker_file.read_text(encoding="utf-8")
         assert "CrossEncoderReranker" in reranker_content
         assert "CROSS_ENCODER_MODEL" in reranker_content
 
         # retrieval.py should have reranking logic
         retrieval_file = project / "backend" / "app" / "services" / "rag" / "retrieval.py"
-        retrieval_content = retrieval_file.read_text()
+        retrieval_content = retrieval_file.read_text(encoding="utf-8")
         assert "use_reranker" in retrieval_content
 
         # main.py should have reranker warmup
         main_file = project / "backend" / "app" / "main.py"
-        main_content = main_file.read_text()
+        main_content = main_file.read_text(encoding="utf-8")
         assert "rerank_service.warmup()" in main_content
 
 
@@ -444,7 +444,7 @@ class TestRAGWithPDFParsers:
         project = generate_project(config, tmp_path)
 
         rag_config = project / "backend" / "app" / "services" / "rag" / "config.py"
-        content = rag_config.read_text()
+        content = rag_config.read_text(encoding="utf-8")
         assert "pymupdf" in content.lower()
 
     def test_rag_with_llamaparse(self, tmp_path) -> None:
@@ -460,7 +460,7 @@ class TestRAGWithPDFParsers:
         project = generate_project(config, tmp_path)
 
         rag_config = project / "backend" / "app" / "services" / "rag" / "config.py"
-        content = rag_config.read_text()
+        content = rag_config.read_text(encoding="utf-8")
         assert "llamaparse" in content.lower()
 
 
@@ -482,7 +482,7 @@ class TestRAGCodePatterns:
         project = generate_project(config, tmp_path)
 
         rag_api = project / "backend" / "app" / "api" / "routes" / "v1" / "rag.py"
-        content = rag_api.read_text()
+        content = rag_api.read_text(encoding="utf-8")
 
         # Should use list_collections() method on vector_store
         assert re.search(r"await\s+vector_store\.list_collections\(\)", content), (
@@ -509,7 +509,7 @@ class TestRAGCodePatterns:
         project = generate_project(config, tmp_path)
 
         rag_tool = project / "backend" / "app" / "agents" / "tools" / "rag_tool.py"
-        content = rag_tool.read_text()
+        content = rag_tool.read_text(encoding="utf-8")
 
         # Should use singleton pattern (global variable)
         assert re.search(r"_retrieval_service", content), "rag_tool.py should use singleton pattern"
@@ -532,7 +532,7 @@ class TestRAGCodePatterns:
         project = generate_project(config, tmp_path)
 
         vectorstore = project / "backend" / "app" / "services" / "rag" / "vectorstore.py"
-        content = vectorstore.read_text()
+        content = vectorstore.read_text(encoding="utf-8")
 
         # BaseVectorStore should have abstract list_collections
         assert re.search(r"async def list_collections\(self\)", content), (

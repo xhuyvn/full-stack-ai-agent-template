@@ -361,10 +361,10 @@ These variables are set automatically by the generator.
 | `frontend` | enum | `"none"` | Frontend framework. Values: `nextjs`, `none` | - |
 | `use_frontend` | bool | `false` | Any frontend is enabled | Computed from `frontend` |
 | `use_nextjs` | bool | `false` | Next.js is selected | Computed from `frontend` |
-| `frontend_port` | int | `3000` | Port for frontend development server | Requires frontend |
+| `frontend_port` | int | `3800` | Port for frontend development server | Requires frontend |
 | `brand_color` | string | `"blue"` | Brand color preset (blue, green, red, violet, orange) | Requires frontend |
 | `brand_color_hue` | string | `"250"` | oklch hue value for the brand color | Computed from `brand_color` |
-| `backend_port` | int | `8000` | Port for backend server | - |
+| `backend_port` | int | `8300` | Port for backend server | - |
 | `enable_marketing_site` | bool | `false` | Include public marketing pages (landing, pricing, testimonials, changelog) in the Next.js frontend | Requires frontend |
 | `enable_changelog` | bool | `false` | Include a public `/changelog` page listing product updates | Requires `enable_marketing_site` |
 | `enable_comparison_pages` | bool | `false` | Include competitor comparison landing pages (`/vs/competitor-name`) | Requires `enable_marketing_site` |

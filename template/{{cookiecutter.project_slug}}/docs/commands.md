@@ -21,7 +21,7 @@ Run these from the project root directory.
 | Command | Description |
 |---------|-------------|
 | `make run` | Start development server with hot reload |
-| `make run-prod` | Start production server (0.0.0.0:8000) |
+| `make run-prod` | Start production server (0.0.0.0:{{ cookiecutter.backend_port }}) |
 | `make routes` | Show all registered API routes |
 | `make test` | Run tests with verbose output |
 | `make test-cov` | Run tests with coverage report (HTML + terminal) |

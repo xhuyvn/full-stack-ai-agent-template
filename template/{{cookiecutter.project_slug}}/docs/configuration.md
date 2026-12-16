@@ -395,7 +395,7 @@ is needed.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `CORS_ORIGINS` | `["http://localhost:3000","http://localhost:8080"]` | Allowed origins (JSON array) |
+| `CORS_ORIGINS` | `["http://localhost:{{ cookiecutter.frontend_port }}","http://localhost:8080"]` | Allowed origins (JSON array) |
 | `CORS_ALLOW_CREDENTIALS` | `true` | Allow credentials (cookies) |
 | `CORS_ALLOW_METHODS` | `["*"]` | Allowed HTTP methods |
 | `CORS_ALLOW_HEADERS` | `["*"]` | Allowed HTTP headers |

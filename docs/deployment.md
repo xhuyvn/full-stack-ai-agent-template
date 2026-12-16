@@ -94,13 +94,13 @@ services:
       - SECRET_KEY=${SECRET_KEY}
       - LOGFIRE_TOKEN=${LOGFIRE_TOKEN}
     ports:
-      - "8000:8000"
+      - "8300:8300"
     depends_on:
       db:
         condition: service_healthy
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:8300/api/v1/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -132,9 +132,9 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     environment:
-      - BACKEND_URL=http://backend:8000
+      - BACKEND_URL=http://backend:8300
     ports:
-      - "3000:3000"
+      - "3800:3800"
     depends_on:
       - backend
     restart: unless-stopped
@@ -262,7 +262,7 @@ spec:
         - name: backend
           image: your-registry/backend:latest
           ports:
-            - containerPort: 8000
+            - containerPort: 8300
           envFrom:
             - configMapRef:
                 name: app-config
@@ -278,13 +278,13 @@ spec:
           livenessProbe:
             httpGet:
               path: /api/v1/health
-              port: 8000
+              port: 8300
             initialDelaySeconds: 10
             periodSeconds: 30
           readinessProbe:
             httpGet:
               path: /api/v1/health/ready
-              port: 8000
+              port: 8300
             initialDelaySeconds: 5
             periodSeconds: 10
 ```
@@ -329,11 +329,11 @@ spec:
 ```nginx
 # /etc/nginx/sites-available/your-project
 upstream backend {
-    server 127.0.0.1:8000;
+    server 127.0.0.1:8300;
 }
 
 upstream frontend {
-    server 127.0.0.1:3000;
+    server 127.0.0.1:3800;
 }
 
 server {
@@ -457,7 +457,7 @@ Configure Prometheus scraping:
 scrape_configs:
   - job_name: 'fastapi'
     static_configs:
-      - targets: ['backend:8000']
+      - targets: ['backend:8300']
 ```
 
 ---

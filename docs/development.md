@@ -67,9 +67,9 @@ bun dev
 
 ### 4. Access the application
 
-- **Backend API**: <http://localhost:8000>
-- **API Docs**: <http://localhost:8000/docs>
-- **Frontend**: <http://localhost:3000> (if enabled)
+- **Backend API**: <http://localhost:8300>
+- **API Docs**: <http://localhost:8300/docs>
+- **Frontend**: <http://localhost:3800> (if enabled)
 
 ---
 
@@ -97,8 +97,8 @@ docker compose down
 
 | Service | Port | Description |
 |---------|------|-------------|
-| backend | 8000 | FastAPI application |
-| frontend | 3000 | Next.js application |
+| backend | 8300 | FastAPI application |
+| frontend | 3800 | Next.js application |
 | db | 5432 | PostgreSQL database |
 | redis | 6379 | Redis cache (if enabled) |
 | mailcatcher | 1080 | Email testing UI |
@@ -143,7 +143,7 @@ AI_MODEL=gpt-4o-mini
 
 ```bash
 # Backend URL (server-side only - not exposed to browser)
-BACKEND_URL=http://localhost:8000
+BACKEND_URL=http://localhost:8300
 
 # Secure flag on the auth cookies. Unset follows NODE_ENV; set false only for
 # an http:// deployment on a trusted network (a browser drops Secure cookies
@@ -151,13 +151,13 @@ BACKEND_URL=http://localhost:8000
 # COOKIE_SECURE=false
 
 # WebSocket URL for the chat stream — read by the browser, inlined at build time
-NEXT_PUBLIC_WS_URL=ws://localhost:8000
+NEXT_PUBLIC_WS_URL=ws://localhost:8300
 
 # RAG (Retrieval Augmented Generation)
 NEXT_PUBLIC_RAG_ENABLED=true
 
 # Public API URL, exposed to the browser (OAuth redirects, API docs links)
-NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_API_URL=http://localhost:8300
 ```
 
 ---

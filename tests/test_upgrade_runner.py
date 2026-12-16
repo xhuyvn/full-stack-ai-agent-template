@@ -181,7 +181,7 @@ class TestSelfUpgradeEndToEnd:
         format_python(client, autofix=True)
         write_manifest(client, ctx, package_version="0.2.13")
         main = client / "backend" / "app" / "main.py"
-        main.write_text("# CLIENT CUSTOM COMMENT\n" + main.read_text(), encoding="utf-8")
+        main.write_text("# CLIENT CUSTOM COMMENT\n" + main.read_text(encoding="utf-8"), encoding="utf-8")
         _commit_all(client)
         return client, "# CLIENT CUSTOM COMMENT"
 
@@ -194,14 +194,14 @@ class TestSelfUpgradeEndToEnd:
         assert outcome.classification.auto_updated, "expected real template updates"
         assert "backend/app/main.py" in outcome.classification.client_kept
         assert outcome.classification.conflicts == []
-        assert marker in (client / "backend" / "app" / "main.py").read_text()
+        assert marker in (client / "backend" / "app" / "main.py").read_text(encoding="utf-8")
         assert (client / (MANIFEST_FILENAME + ".pending")).exists()
 
         _git(client, "add", "-A")
         run_finalize(client)
         import json
 
-        manifest = json.loads((client / MANIFEST_FILENAME).read_text())
+        manifest = json.loads((client / MANIFEST_FILENAME).read_text(encoding="utf-8"))
         assert manifest["package_version"] == get_generator_version()
         assert not (client / (MANIFEST_FILENAME + ".pending")).exists()
 

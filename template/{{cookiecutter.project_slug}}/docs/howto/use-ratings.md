@@ -107,7 +107,7 @@ This page provides:
 You can share a direct link to a specific conversation by adding the `id` parameter to the chat URL:
 
 ```
-http://localhost:3000/chat?id=550e8400-e29b-41d4-a716-446655440000
+http://localhost:{{ cookiecutter.frontend_port }}/chat?id=550e8400-e29b-41d4-a716-446655440000
 ```
 
 This is useful for:

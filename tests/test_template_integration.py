@@ -406,7 +406,7 @@ class TestGeneratedTemplateMatrix:
         for path in versions.glob("*.py"):
             assigned = {
                 target.id: ast.literal_eval(node.value)
-                for node in ast.parse(path.read_text()).body
+                for node in ast.parse(path.read_text(encoding="utf-8")).body
                 if isinstance(node, ast.Assign)
                 for target in node.targets
                 if isinstance(target, ast.Name) and target.id in ("revision", "down_revision")
@@ -491,7 +491,7 @@ class TestGeneratedDeepResearch:
         """research.py owns the canonical interstitial-tool set and a telemetry flush."""
         research = generated_project_deep_research / "backend" / "app" / "services" / "research.py"
         assert research.exists()
-        content = research.read_text()
+        content = research.read_text(encoding="utf-8")
         assert "RESEARCH_TOOL_NAMES = frozenset(" in content
         assert "async def flush(self)" in content
 
@@ -503,7 +503,7 @@ class TestGeneratedDeepResearch:
         session = (
             generated_project_deep_research / "backend" / "app" / "services" / "agent_session.py"
         )
-        content = session.read_text()
+        content = session.read_text(encoding="utf-8")
         assert "from app.services.research import RESEARCH_TOOL_NAMES, ResearchToolkit" in content
         assert "made_research_call = any(name in RESEARCH_TOOL_NAMES" in content
         # The old indiscriminate drop must be gone.
@@ -517,7 +517,7 @@ class TestGeneratedDeepResearch:
         session = (
             generated_project_deep_research / "backend" / "app" / "services" / "agent_session.py"
         )
-        content = session.read_text()
+        content = session.read_text(encoding="utf-8")
         assert "if deep_research and self.current_conversation_id:" in content
         assert "deep_research = False" in content
 
@@ -533,7 +533,7 @@ class TestGeneratedDeepResearch:
             / "research-panel.tsx"
         )
         assert panel.exists()
-        content = panel.read_text()
+        content = panel.read_text(encoding="utf-8")
         assert "RESEARCH_TOOL_NAMES" in content
         assert "app/services/research.py" in content
 
@@ -552,7 +552,7 @@ class TestGeneratedDeepResearch:
             / "research-panel.tsx",
         ]
         for f in files:
-            content = f.read_text()
+            content = f.read_text(encoding="utf-8")
             # Check for unrendered Jinja markers (cookiecutter vars / block tags),
             # not bare {{ which legitimately appears in JSX inline objects.
             assert "cookiecutter" not in content, f"Unrendered cookiecutter var in {f.name}"
@@ -586,7 +586,7 @@ class TestGeneratedDeepResearch:
             / "services"
             / "agent_session.py"
         )
-        content = session.read_text()
+        content = session.read_text(encoding="utf-8")
         assert "RESEARCH_TOOL_NAMES" not in content
         assert "made_research_call" not in content
 
@@ -626,7 +626,7 @@ class TestGeneratedFrontendDocker:
     @pytest.mark.slow
     def test_dockerfile_copies_text_lockfile(self, generated_project_frontend_docker: Path) -> None:
         """The COPY glob must match bun.lock (text), not only the legacy bun.lockb."""
-        dockerfile = (generated_project_frontend_docker / "frontend" / "Dockerfile").read_text()
+        dockerfile = (generated_project_frontend_docker / "frontend" / "Dockerfile").read_text(encoding="utf-8")
         assert "COPY package.json bun.lock* ./" in dockerfile
         assert "bun.lockb* ./" not in dockerfile
 
@@ -635,7 +635,7 @@ class TestGeneratedFrontendDocker:
         self, generated_project_frontend_docker: Path
     ) -> None:
         """NEXT_PUBLIC_* are inlined at build time, so they must be build args."""
-        dockerfile = (generated_project_frontend_docker / "frontend" / "Dockerfile").read_text()
+        dockerfile = (generated_project_frontend_docker / "frontend" / "Dockerfile").read_text(encoding="utf-8")
         assert "ARG NEXT_PUBLIC_API_URL=" in dockerfile
         assert "ARG NEXT_PUBLIC_WS_URL=" in dockerfile
         # oauth project → providers baked into the client bundle for the buttons.
@@ -651,13 +651,13 @@ class TestGeneratedFrontendDocker:
         self, generated_project_frontend_docker: Path
     ) -> None:
         """The public/ copy must set ownership like the other runner copies."""
-        dockerfile = (generated_project_frontend_docker / "frontend" / "Dockerfile").read_text()
+        dockerfile = (generated_project_frontend_docker / "frontend" / "Dockerfile").read_text(encoding="utf-8")
         assert "COPY --from=builder --chown=nextjs:bun /app/public ./public" in dockerfile
 
     @pytest.mark.slow
     def test_compose_healthcheck_avoids_curl(self, generated_project_frontend_docker: Path) -> None:
         """The healthcheck must invoke bun, not the curl the oven/bun image lacks."""
-        compose = (generated_project_frontend_docker / "docker-compose.frontend.yml").read_text()
+        compose = (generated_project_frontend_docker / "docker-compose.frontend.yml").read_text(encoding="utf-8")
         assert '"curl"' not in compose
         assert '"bun"' in compose
 
@@ -666,7 +666,7 @@ class TestGeneratedFrontendDocker:
         self, generated_project_frontend_docker: Path
     ) -> None:
         """Compose must forward the NEXT_PUBLIC_* build args to the image."""
-        compose = (generated_project_frontend_docker / "docker-compose.frontend.yml").read_text()
+        compose = (generated_project_frontend_docker / "docker-compose.frontend.yml").read_text(encoding="utf-8")
         assert (
             "NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://${PUBLIC_HOST:-localhost}:"
             in compose
@@ -684,7 +684,7 @@ class TestGeneratedFrontendDocker:
         the Dockerfile's localhost defaults and the browser dialled
         ws://localhost:8000 no matter what the deployment set at runtime.
         """
-        compose = (generated_project_frontend_docker / "docker-compose.prod.yml").read_text()
+        compose = (generated_project_frontend_docker / "docker-compose.prod.yml").read_text(encoding="utf-8")
         frontend = compose.split("\n  frontend:\n", 1)[1]
         assert "args:" in frontend
         assert "NEXT_PUBLIC_WS_URL=${NEXT_PUBLIC_WS_URL:-" in frontend
@@ -711,14 +711,14 @@ class TestGeneratedFrontendDocker:
             "README.md",
             "Makefile",
         ):
-            assert "BACKEND_WS_URL" not in (project / path).read_text(), path
+            assert "BACKEND_WS_URL" not in (project / path).read_text(encoding="utf-8"), path
 
     @pytest.mark.slow
     def test_prod_compose_exposes_cookie_secure(
         self, generated_project_frontend_docker: Path
     ) -> None:
         """Issue #132: Secure cookies over plain HTTP 401'd every request after login."""
-        compose = (generated_project_frontend_docker / "docker-compose.prod.yml").read_text()
+        compose = (generated_project_frontend_docker / "docker-compose.prod.yml").read_text(encoding="utf-8")
         assert "COOKIE_SECURE=${COOKIE_SECURE:-true}" in compose
 
     @pytest.mark.slow
@@ -726,7 +726,7 @@ class TestGeneratedFrontendDocker:
         self, generated_project_frontend_docker: Path
     ) -> None:
         """The WS endpoints live under /api/v1/ws, so that is what needs the Upgrade headers."""
-        nginx = (generated_project_frontend_docker / "nginx" / "nginx.conf").read_text()
+        nginx = (generated_project_frontend_docker / "nginx" / "nginx.conf").read_text(encoding="utf-8")
         assert "location /api/v1/ws {" in nginx
         assert "location /ws {" not in nginx
 
@@ -763,14 +763,14 @@ class TestGeneratedMakefile:
     @pytest.mark.slow
     def test_no_legacy_compose_v1_command(self, generated_project_makefile: Path) -> None:
         """No recipe may invoke the hyphenated `docker-compose` command."""
-        makefile = (generated_project_makefile / "Makefile").read_text()
+        makefile = (generated_project_makefile / "Makefile").read_text(encoding="utf-8")
         # The command is `docker-compose ` + args; the `.yml` filenames keep the hyphen.
         assert "docker-compose " not in makefile
 
     @pytest.mark.slow
     def test_docker_db_uses_compose_v2(self, generated_project_makefile: Path) -> None:
         """The docker-db target must drive the v2 `docker compose` plugin."""
-        makefile = (generated_project_makefile / "Makefile").read_text()
+        makefile = (generated_project_makefile / "Makefile").read_text(encoding="utf-8")
         assert "docker compose up -d db" in makefile
         # Compose filenames are still hyphenated — only the command changed.
         assert "docker-compose.frontend.yml" in makefile
@@ -795,7 +795,7 @@ class TestGeneratedDevDependencies:
     @pytest.mark.slow
     def test_dev_tools_in_dependency_group(self, generated_project_makefile: Path) -> None:
         """Dev tools must be a PEP 735 dependency group, not an optional-deps extra."""
-        pyproject = (generated_project_makefile / "backend" / "pyproject.toml").read_text()
+        pyproject = (generated_project_makefile / "backend" / "pyproject.toml").read_text(encoding="utf-8")
         assert "[dependency-groups]" in pyproject
         # The fragile dev-extra form must be gone (check the table header line,
         # not an incidental mention in a comment).
@@ -804,7 +804,7 @@ class TestGeneratedDevDependencies:
     @pytest.mark.slow
     def test_precommit_in_dev_group(self, generated_project_makefile: Path) -> None:
         """pre-commit must be declared so `uv sync --dev` can install it."""
-        pyproject = (generated_project_makefile / "backend" / "pyproject.toml").read_text()
+        pyproject = (generated_project_makefile / "backend" / "pyproject.toml").read_text(encoding="utf-8")
         group = pyproject.split("[dependency-groups]", 1)[1]
         assert "pre-commit" in group
         assert "ruff" in group and "ty" in group

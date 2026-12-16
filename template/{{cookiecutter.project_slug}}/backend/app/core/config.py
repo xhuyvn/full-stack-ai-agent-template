@@ -668,7 +668,7 @@ class Settings(BaseSettings):
 {%- if cookiecutter.enable_cors %}
 
     CORS_ORIGINS: list[str] = [
-        "http://localhost:3000",
+        "http://localhost:{{ cookiecutter.frontend_port }}",
         "http://localhost:8080",
 {%- if cookiecutter.enable_embed_mode %}
         # Embed mode: populate from env or baked-in defaults

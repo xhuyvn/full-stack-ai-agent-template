@@ -20,7 +20,7 @@ class TestVariablesDocumentation:
         cookiecutter variables not meant for user documentation.
         """
         cookiecutter_json = TEMPLATE_DIR / "cookiecutter.json"
-        with cookiecutter_json.open() as f:
+        with cookiecutter_json.open(encoding="utf-8") as f:
             data = json.load(f)
         # Exclude private variables (prefixed with _)
         return {k for k in data if not k.startswith("_")}
@@ -29,7 +29,7 @@ class TestVariablesDocumentation:
     def documented_variables(self) -> set[str]:
         """Extract all variable names documented in VARIABLES.md."""
         variables_md = TEMPLATE_DIR / "VARIABLES.md"
-        content = variables_md.read_text()
+        content = variables_md.read_text(encoding="utf-8")
 
         # Match variables in first column of markdown tables: | `variable_name` |
         # The variable name must contain at least one underscore or be a known variable
@@ -65,7 +65,7 @@ class TestVariablesDocumentation:
     def test_documentation_has_required_sections(self) -> None:
         """Test that VARIABLES.md has all required sections."""
         variables_md = TEMPLATE_DIR / "VARIABLES.md"
-        content = variables_md.read_text()
+        content = variables_md.read_text(encoding="utf-8")
 
         required_sections = [
             "## Project Information",
